@@ -25,5 +25,9 @@ jobs:
           context: . # текущая папка
           push: true # отправляем
           tags: summersun11/diamonds-api:latest # сюда
+      
+      - name: Deploy to Render
+        run: curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
 
 # логика такая что при каждом изменении image докера пересобирается в актуальную версию автоматически с помощью этого кода
+# и чтобы облако это тоже автоматически обновляло когда мы пушим надо добавить помимо докер юзернейма и токена RENDER_DEPLOY_HOOK (render cloud)
