@@ -11,7 +11,7 @@ COPY api ./api
 COPY models ./models
 # добавили апи и модель. code.py не нужен для докера для запуска апи
 
-CMD ["sh", "-c" "uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
 # чтобы не писать вручную в консоли uvicorn api.main:app --reload. "когда контейнер запустится, открыть app из api/main.py и слушать порт 8000"
 # чтобы собрать образ контейнера докера надо прописать в консоли(в главной директории): docker build -t diamonds-api . имя "diamonds-api", исходная директория "."
 # запустить именно контейнер: docker run -p 8000:8000 diamonds-api, 8000 порт на моем windows, 8000 порт на котором FastAPI работает внутри контейнера
