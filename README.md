@@ -1,33 +1,94 @@
 # Diamonds Price Prediction
 
-An end-to-end ML regression project predicting diamond prices based on physical dimensions and quality metrics.
+Machine learning regression project for predicting diamond prices from their physical and quality characteristics.
 
-## Key Highlights
+## Model
 
-* **Dataset:** 53,940 diamonds with 10 features (`carat`, `cut`, `color`, `clarity`, dimensions, etc.).
-* **EDA & Feature Engineering:** Revealed `carat` and physical dimensions (`x`, `y`, `z`) as primary price drivers. Created `price_per_carat` for analysis (excluded from training to prevent target leakage).
-* **Models Evaluated:** CatBoostRegressor, XGBRegressor, and RandomForestRegressor.
+Three regression models were compared:
 
-## Results
+* CatBoostRegressor
+* RandomForestRegressor
+* XGBRegressor
 
-CatBoost outperformed the other models on the test set:
+**Best model:** CatBoostRegressor
 
-| Model | MAE ($) | RMSE ($) | R² |
-| --- | --- | --- | --- |
-| **CatBoost** | **269.64** | **520.62** | **0.983** |
-| XGBoost | 276.60 | 543.91 | 0.981 |
-| Random Forest | 277.05 | 556.67 | 0.981 |
+Final metrics on the test set:
 
-## Interpretability & Explainability
+* **MAE:** 269.64
+* **RMSE:** 520.62
+* **R²:** 0.983
 
-* **Feature Importance & SHAP:** Confirmed that `carat`, `y` dimension, and `clarity` have the strongest impact on predictions.
-* **SHAP Waterfall Plots:** Used for local explanations to show how individual features shift predictions from the base value.
+Features:
 
-## Pipeline & Next Steps
+* `carat`
+* `cut`
+* `color`
+* `clarity`
+* `depth`
+* `table`
+* `x`
+* `y`
+* `z`
 
-**Pipeline:** Data Cleaning $\rightarrow$ EDA $\rightarrow$ Feature Engineering $\rightarrow$ Benchmarking $\rightarrow$ SHAP Interpretation.
+Categorical features were handled directly by CatBoost.
 
-**Next Steps:** Containerize the model with **Docker** and serve predictions via a **FastAPI** REST interface.
+SHAP was used to analyze individual predictions and feature contributions.
+
+## API
+
+The trained CatBoost model is served through **FastAPI**.
+
+### Prediction endpoint
+
+`POST /predict`
+
+Example response:
+
+```json
+{
+  "predicted_price": 2765.53
+}
+```
+
+Interactive API documentation is available at `/docs`.
+
+## Docker
+
+The API is packaged as a Docker image.
+
+Docker Hub image:
+
+`summersun11/diamonds-api:latest`
+
+## CI/CD
+
+GitHub Actions automatically:
+
+1. Builds the Docker image after a push to `master`.
+2. Pushes the image to Docker Hub.
+3. Triggers a Render deployment through a deploy hook.
+
+## Deployment
+
+The API is deployed as a Docker container on Render.
+
+Deployment flow:
+
+`GitHub → GitHub Actions → Docker Hub → Render → FastAPI`
+
+## Screenshots
+
+### Model results
+
+![SHAP results](screenshots/Figure_5.png)
+
+### Prediction example
+
+![Prediction example](screenshots/Figure_6.png)
+
+### Deployed API
+
+![Deployed API](screenshots/response.png)
 
 ## Tools
 * Pandas  
@@ -36,6 +97,10 @@ CatBoost outperformed the other models on the test set:
 * Numpy  
 * Matplotlib  
 * SHAP
+* Docker
+* GitHub Actions
+* Render Cloud
+* FastAPI
 
 ## Dataset Source
 The dataset comes with Seaborn library.
